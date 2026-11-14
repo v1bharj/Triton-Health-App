@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+
+  <title>TritonHealth</title>
+
+  <link rel="stylesheet" href="style.css">
+  <script src="script.js" defer></script>
+</head>
+
+<body>
+  <h1>TritonHealth</h1>
+  <p>Your student wellness planner</p>
+  <p>Today: <span id="today"></span></p>
+
+  <h2>Today's meals</h2>
+
+  <p>Meals logged: <span id="meal-count">0/3</span></p>
+
+  <form id="meal-form">
+    <label>
+      <input type="checkbox" name="breakfast">
+      Breakfast
+    </label>
+
+    <label>
+      <input type="checkbox" name="lunch">
+      Lunch
+    </label>
+
+    <label>
+      <input type="checkbox" name="dinner">
+      Dinner
+    </label>
+  </form>
+
+  <button id="reset-meals" type="button">Reset meals</button>
+  
+</body>
+</html>
