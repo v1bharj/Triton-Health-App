@@ -1,0 +1,168 @@
+@import url("https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;500;700&display=swap");
+
+:root {
+  --bg: #f8f8f8;
+  --navy: #264a5c;        /* navbar + action cards */
+  --schedule-head: #1b366b;
+  --schedule-body: #c3d4ec;
+  --stat-green: #5a7f5c;
+  --stat-sage: #9abba0;
+  --stat-olive: #b8bc6e;
+  --cream: #fff4c2;       /* text on colored surfaces */
+  --gold: #ffd966;        /* brand */
+  --font: "Fira Code", ui-monospace, "SF Mono", Menlo, monospace;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  background: var(--bg);
+  font-family: var(--font);
+  color: var(--cream);
+}
+
+.page {
+  max-width: 1440px;
+  min-height: 100vh;
+  margin: 0 auto;
+  padding: 48px 40px;
+  display: flex;
+  flex-direction: column;
+  gap: 28px;
+}
+
+/* ---------- Navbar ---------- */
+.navbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 24px 56px;
+  background: var(--navy);
+  border-radius: 32px;
+}
+
+.navbar__brand {
+  margin: 0;
+  font-size: 2rem;
+  font-weight: 700;
+  color: var(--gold);
+}
+
+.navbar__links {
+  display: flex;
+  gap: 56px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.navbar__links a {
+  color: var(--cream);
+  text-decoration: none;
+  font-size: 1.1rem;
+}
+
+.navbar__links a:hover,
+.navbar__links a:focus-visible {
+  text-decoration: underline;
+  text-underline-offset: 6px;
+}
+
+/* ---------- Layout ---------- */
+.dashboard {
+  display: grid;
+  grid-template-columns: 270px 1fr;
+  gap: 60px;
+  align-items: start;
+}
+
+.dashboard__stats {
+  display: flex;
+  flex-direction: column;
+  gap: 26px;
+}
+
+.dashboard__main {
+  display: flex;
+  flex-direction: column;
+  gap: 32px;
+}
+
+.dashboard__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 40px;
+}
+
+/* ---------- Stat cards ---------- */
+.stat {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  height: 154px;
+  border-radius: 28px;
+  text-align: center;
+}
+
+.stat--activities { background: var(--stat-green); }
+.stat--sleep      { background: var(--stat-sage); }
+.stat--meals      { background: var(--stat-olive); }
+
+.stat__icon { color: #111; }
+.stat__value { font-size: 1.75rem; }
+.stat__label { font-size: 1.1rem; }
+
+/* ---------- Schedule ---------- */
+.schedule {
+  border-radius: 16px;
+  overflow: hidden;
+  background: var(--schedule-body);
+  min-height: 344px;
+}
+
+.schedule__title {
+  margin: 0;
+  padding: 14px 24px;
+  background: var(--schedule-head);
+  font-size: 1.25rem;
+  font-weight: 500;
+}
+
+.schedule__body { padding: 24px; color: var(--schedule-head); }
+.schedule__empty { margin: 0; }
+
+/* ---------- Action cards ---------- */
+.action {
+  width: 332px;
+  height: 216px;
+  padding: 24px;
+  border: 0;
+  border-radius: 32px;
+  background: var(--navy);
+  color: var(--cream);
+  font: inherit;
+  font-size: 1.25rem;
+  text-align: left;
+  vertical-align: top;
+  cursor: pointer;
+}
+
+.action:focus-visible,
+.navbar__links a:focus-visible {
+  outline: 3px solid var(--gold);
+  outline-offset: 4px;
+}
+
+/* ---------- Responsive ---------- */
+@media (max-width: 900px) {
+  .page { padding: 24px 16px; }
+  .navbar { flex-direction: column; gap: 16px; padding: 20px; }
+  .navbar__links { gap: 24px; flex-wrap: wrap; justify-content: center; }
+  .dashboard { grid-template-columns: 1fr; gap: 28px; }
+  .dashboard__stats { flex-direction: row; flex-wrap: wrap; }
+  .stat { flex: 1 1 160px; }
+  .action { width: 100%; }
+}
