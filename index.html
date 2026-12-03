@@ -8,35 +8,82 @@
 
   <link rel="stylesheet" href="style.css">
   <script src="script.js" defer></script>
+
+  <!-- Add, save, and remove personal activities. -->
+  <script src="activities.js" defer></script>
+
+  <!-- Read saved events and display them on Home. -->
+  <script src="home-events.js" defer></script>
 </head>
 
 <body>
-  <h1>TritonHealth</h1>
-  <p>Your student wellness planner</p>
-  <p>Today: <span id="today"></span></p>
+  <header class="navbar">
+    <a class="brand" href="index.html">TritonHealth</a>
 
-  <h2>Today's meals</h2>
+    <nav aria-label="Main navigation">
+      <a href="index.html" aria-current="page">Home</a>
+      <a href="planner.html">Planner</a>
+      <a href="tracker.html">Trackers</a>
+      <a href="events.html">Events</a>
+    </nav>
+  </header>
 
-  <p>Meals logged: <span id="meal-count">0/3</span></p>
+  <!-- Main groups this page's content below the navigation. -->
+  <main>
+    <p>Your student wellness planner</p>
+    <p>Today: <span id="today"></span></p>
 
-  <form id="meal-form">
-    <label>
-      <input type="checkbox" name="breakfast">
-      Breakfast
-    </label>
+    <h2>Today's meals</h2>
 
-    <label>
-      <input type="checkbox" name="lunch">
-      Lunch
-    </label>
+    <p>Meals logged: <span id="meal-count">0/3</span></p>
 
-    <label>
-      <input type="checkbox" name="dinner">
-      Dinner
-    </label>
-  </form>
+    <form id="meal-form">
+      <label>
+        <input type="checkbox" name="breakfast">
+        Breakfast
+      </label>
 
-  <button id="reset-meals" type="button">Reset meals</button>
-  
+      <label>
+        <input type="checkbox" name="lunch">
+        Lunch
+      </label>
+
+      <label>
+        <input type="checkbox" name="dinner">
+        Dinner
+      </label>
+    </form>
+
+    <button id="reset-meals" type="button">Reset meals</button>
+
+    <!-- Personal tasks use their own storage, separate from UCSD events. -->
+    <section class="personal-activities" aria-labelledby="activities-heading">
+      <h2 id="activities-heading">Your activities</h2>
+      <p>Add homework, study sessions, or anything on your to-do list.</p>
+
+      <form id="activity-form">
+        <label for="activity-title">Activity</label>
+        <div class="activity-entry">
+          <input id="activity-title" type="text" maxlength="160"
+            placeholder="e.g., Finish CSE homework" required>
+          <button type="submit">Add activity</button>
+        </div>
+      </form>
+
+      <!-- JavaScript displays saved tasks here. -->
+      <ul id="activity-list"></ul>
+      <p id="activity-status" role="status"></p>
+    </section>
+
+    <!-- NEW: display events saved from the Events page. -->
+    <section class="saved-activities">
+      <h2>Your saved events</h2>
+
+      <!-- home-events.js fills this empty list. -->
+      <ul id="home-saved-events"></ul>
+
+      <a href="events.html">Browse more events →</a>
+    </section>
+  </main>
 </body>
 </html>
