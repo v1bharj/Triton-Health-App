@@ -1,4 +1,8 @@
-/* Change these colors to update the whole homepage. */
+/* ========================================
+   SHARED COLORS
+   Used throughout the website.
+   ======================================== */
+
 :root {
   --ink: #1b4659;
   --yellow: #ffdc72;
@@ -7,6 +11,7 @@
   --navy: #153d73;
 }
 
+/* Include padding and borders in an element's total width. */
 * {
   box-sizing: border-box;
 }
@@ -27,59 +32,120 @@ a {
   color: inherit;
 }
 
-.navbar {
-  margin: 32px auto 0;
-  max-width: 1200px;
-  padding: 25px 38px;
-  border-radius: 26px;
-  background: var(--ink);
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 25px;
-}
-
-.brand {
-  color: var(--yellow);
-  font: bold 32px monospace;
-  text-decoration: none;
-}
-
-nav {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 30px;
-}
-
-nav a {
-  color: #fff5d8;
-  text-decoration: none;
-  font: 18px monospace;
-  padding: 8px 0;
-}
-
-nav a[aria-current] {
-  border-bottom: 2px solid var(--yellow);
-}
-
 a:hover {
   text-decoration: underline;
 }
 
-a:focus-visible, input:focus-visible {
+/* Show which element is selected when using the keyboard. */
+a:focus-visible,
+input:focus-visible,
+button:focus-visible,
+select:focus-visible {
   outline: 3px solid #ba6900;
   outline-offset: 5px;
 }
+
+
+/* ========================================
+   SHARED NAVIGATION BAR
+   Use the same header classes on every page.
+   ======================================== */
+
+.navbar {
+  background: var(--ink);
+  border-radius: 24px;
+  padding: 22px 40px;
+
+  /* Center the bar while leaving space at the screen edges. */
+  width: calc(100% - 48px);
+  max-width: 1200px;
+  margin: 28px auto;
+
+  /* Place the brand and navigation beside each other. */
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+}
+
+.navbar .brand {
+  color: var(--yellow);
+  font-family: monospace;
+  font-size: 30px;
+  font-weight: bold;
+  text-decoration: none;
+}
+
+.navbar nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 32px;
+}
+
+.navbar nav a {
+  color: #fff8dc;
+  font-family: monospace;
+  font-size: 17px;
+  padding: 8px 0;
+  text-decoration: none;
+}
+
+.navbar nav a:hover {
+  text-decoration: underline;
+}
+
+/* Highlight the link for the page currently being viewed. */
+.navbar nav a[aria-current="page"] {
+  border-bottom: 2px solid var(--yellow);
+}
+
+/* Use a lighter outline against the dark navigation bar. */
+.navbar a:focus-visible {
+  outline: 2px solid var(--yellow);
+  outline-offset: 5px;
+}
+
+
+/* ========================================
+   SHARED PAGE CONTENT
+   ======================================== */
 
 main {
   max-width: 1200px;
   margin: 0 auto;
 }
 
+h1 {
+  font-size: clamp(24px, 3vw, 36px);
+  letter-spacing: -1px;
+  margin: 10px 0 0;
+}
+
+h2 {
+  font-size: 22px;
+  margin: 0;
+}
+
+h3 {
+  margin: 12px 0;
+  font-size: 18px;
+}
+
+footer {
+  text-align: center;
+  font-size: 12px;
+  padding: 36px 20px;
+}
+
+
+/* ========================================
+   HOMEPAGE INTRODUCTION
+   ======================================== */
+
 .intro {
   display: flex;
   justify-content: space-between;
-  align-items: end;
+  align-items: flex-end;
   gap: 20px;
   padding: 32px 0 24px;
 }
@@ -90,15 +156,14 @@ main {
   font-weight: bold;
 }
 
-h1 {
-  font-size: clamp(24px, 3vw, 36px);
-  letter-spacing: -1px;
-  margin: 10px 0 0;
-}
-
 .intro > p {
   font-size: 14px;
 }
+
+
+/* ========================================
+   HOMEPAGE DASHBOARD AND STAT CARDS
+   ======================================== */
 
 .dashboard {
   display: grid;
@@ -159,6 +224,11 @@ h1 {
   min-width: 0;
 }
 
+
+/* ========================================
+   HOMEPAGE SCHEDULE PREVIEW
+   ======================================== */
+
 .schedule {
   background: var(--blue);
   border-radius: 16px;
@@ -168,16 +238,12 @@ h1 {
 .section-heading {
   padding: 18px 24px;
   background: var(--navy);
-  color: #fff9e1;
+  color: #fce27a;
+
   display: flex;
   justify-content: space-between;
   align-items: center;
   gap: 12px;
-}
-
-h2 {
-  font-size: 22px;
-  margin: 0;
 }
 
 .section-heading h2 {
@@ -198,12 +264,9 @@ h2 {
   font-size: 32px;
 }
 
-h3 {
-  margin: 12px 0;
-  font-size: 18px;
-}
-
-.empty-state p, .meal-tracker p, .resources p {
+.empty-state p,
+.meal-tracker p,
+.resources p {
   font-size: 14px;
   line-height: 1.6;
 }
@@ -215,6 +278,11 @@ h3 {
   padding: 5px 10px;
   font-size: 11px;
 }
+
+
+/* ========================================
+   MEAL TRACKER
+   ======================================== */
 
 .meal-tracker {
   margin-top: 24px;
@@ -229,22 +297,25 @@ h3 {
   font-size: 10px;
 }
 
-fieldset {
+/* Keep meal-form styles from affecting other pages' forms. */
+#meal-form fieldset {
   border: 0;
   padding: 0;
   margin: 20px 0 0;
+
   display: flex;
   flex-wrap: wrap;
   gap: 12px;
 }
 
-legend {
+#meal-form legend {
   font-size: 13px;
   margin-bottom: 12px;
   font-weight: bold;
 }
 
-label {
+#meal-form label {
+  display: inline-block;
   background: white;
   border: 1px solid #c5d3c6;
   border-radius: 12px;
@@ -252,7 +323,7 @@ label {
   cursor: pointer;
 }
 
-input {
+#meal-form input[type="checkbox"] {
   width: 17px;
   height: 17px;
   accent-color: #507f5d;
@@ -264,6 +335,11 @@ input {
   font-size: 11px;
   margin-bottom: 0;
 }
+
+
+/* ========================================
+   HOMEPAGE ACTION CARDS
+   ======================================== */
 
 .action-cards {
   display: grid;
@@ -312,46 +388,56 @@ input {
   font-size: 18px;
 }
 
-footer {
-  text-align: center;
-  font-size: 12px;
-  padding: 36px 20px;
-}
+
+/* ========================================
+   SMALLER SCREENS
+   ======================================== */
 
 @media (max-width: 1260px) {
-  .navbar, main {
+  main {
     margin-left: 24px;
     margin-right: 24px;
   }
 }
 
 @media (max-width: 760px) {
+  /* Stack the brand above the navigation links. */
   .navbar {
-    padding: 24px;
+    width: calc(100% - 32px);
+    margin: 20px auto;
+    padding: 20px;
     flex-direction: column;
     align-items: flex-start;
-    margin-top: 20px;
   }
-  .brand {
+
+  .navbar .brand {
     font-size: 28px;
   }
-  nav {
+
+  .navbar nav {
     gap: 18px;
   }
-  nav a {
+
+  .navbar nav a {
     font-size: 14px;
   }
+
   .intro {
     display: block;
   }
+
+  /* Stack the dashboard sections vertically. */
   .dashboard {
     grid-template-columns: 1fr;
     gap: 24px;
   }
+
+  /* Keep the three small stat cards in a row. */
   .stats {
     flex-direction: row;
     gap: 10px;
   }
+
   .stat {
     flex: 1;
     min-width: 0;
@@ -359,26 +445,135 @@ footer {
     padding: 14px 5px;
     border-radius: 18px;
   }
+
   .stat p {
     font: 12px Arial, sans-serif;
   }
+
   .stat strong {
     font-size: 24px;
   }
+
   .stat small {
     font-size: 10px;
   }
+
   .section-heading {
     align-items: flex-start;
     flex-direction: column;
   }
+
   .action-cards {
     grid-template-columns: 1fr;
   }
 }
 
+/* Respect a visitor's reduced-motion preference. */
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
   }
+}
+
+/* Our own Save button inside each UCSD event card. */
+.localist-widget .save-event-button {
+  margin-top: 16px;
+  padding: 10px 16px;
+  background: var(--ink);
+  color: #fff8dc;
+  border: 0;
+  border-radius: 8px;
+  font: inherit;
+  cursor: pointer;
+}
+
+.localist-widget .save-event-button:hover {
+  background: var(--navy);
+}
+
+/* The homepage's saved-events preview. */
+.saved-activities {
+  margin-top: 24px;
+  padding: 24px;
+  background: var(--blue);
+  border-radius: 16px;
+}
+
+#home-saved-events {
+  list-style: none;
+  padding: 0;
+}
+
+#home-saved-events li {
+  margin-bottom: 12px;
+  padding: 16px;
+  background: white;
+  border-radius: 10px;
+}
+
+#home-saved-events a {
+  font-weight: bold;
+}
+
+#home-saved-events p {
+  margin: 8px 0 0;
+}
+/* Personal homepage to-do list. These rules only affect this section. */
+.personal-activities {
+  margin-top: 24px;
+  padding: 24px;
+  background: var(--blue);
+  border-radius: 16px;
+}
+
+.activity-entry {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 8px;
+}
+
+.activity-entry input {
+  flex: 1 1 200px;
+  min-width: 0;
+  padding: 12px;
+  border: 1px solid var(--ink);
+  border-radius: 8px;
+  font: inherit;
+}
+
+.personal-activities button {
+  padding: 10px 16px;
+  background: var(--ink);
+  color: #fff8dc;
+  border: 0;
+  border-radius: 8px;
+  font: inherit;
+  cursor: pointer;
+}
+
+.personal-activities button:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+#activity-list {
+  list-style: none;
+  padding: 0;
+}
+
+#activity-list li {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+  margin-top: 12px;
+  padding: 16px;
+  background: white;
+  border-radius: 10px;
+}
+
+#activity-list span {
+  min-width: 0;
+  overflow-wrap: anywhere;
 }

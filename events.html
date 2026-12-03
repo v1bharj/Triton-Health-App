@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+
+  <title>Events | TritonHealth</title>
+
+  <link rel="stylesheet" href="style.css">
+
+  <!-- Load the JavaScript that controls the events filter. -->
+  <script src="events.js" defer></script> 
+</head>
+
+<body>
+  <!-- Shared navigation: use this structure on every page. -->
+<header class="navbar">
+  <a class="brand" href="index.html">TritonHealth</a>
+
+  <nav aria-label="Main navigation">
+    <a href="index.html">Home</a>
+    <a href="planner.html">Planner</a>
+    <a href="tracker.html">Trackers</a>
+    <a href="events.html">Events</a>
+  </nav>
+</header>
+
+  <!-- The main content unique to this page. -->
+  <main>
+    <h2>Campus wellness events</h2>
+<p>Find opportunities to take a break and connect on campus.</p>
+
+<!-- Let the user choose a category. -->
+<label for="event-category">Choose an event category:</label>
+
+<select id="event-category">
+  <option value="all">All three categories</option>
+  <option value="wellness">Health & Wellness</option>
+  <option value="sports">Sports & Recreation</option>
+  <option value="social">Social</option>
+</select>
+
+<!-- JavaScript will use this ID to detect button clicks. -->
+<button id="filter-events" type="button">
+  Show events
+</button>
+
+
+
+<section>
+  <h2>Saved Events</h2>
+
+  <!-- A place for JavaScript to display saved events. -->
+  <ul id="saved-events-list"></ul>
+</section>
+
+<!-- Your existing widget container: keep this. -->
+<div
+  id="localist-widget-99876118"
+  class="localist-widget">
+</div>
+
+    <!-- UCSD's script will put the event listings inside this empty div. -->
+<div
+  id="localist-widget-99876118"
+  class="localist-widget">
+</div>
+
+<!-- Keep the widget provider's attribution below the events. -->
+<div id="lclst_widget_footer">
+  <a
+    href="https://www.localist.com?utm_source=widget&utm_campaign=widget_footer&utm_medium=branded%20link"
+    title="Widget powered by Concept3D Event Calendar Software"
+    style="display: block; width: 81px; margin: 10px auto 0;">
+    <img
+      src="https://d3e1o4bcbhmj8g.cloudfront.net/assets/platforms/default/about/widget_footer.png"
+      alt="Localist Online Calendar Software"
+      width="81"
+      height="23">
+  </a>
+</div>
+  </main>
+</body>
+</html>
