@@ -3,6 +3,10 @@ import { useState, useEffect } from "react";
 import "./HomePage.css";
 
 const STORAGE_KEY = "student-wellness:activities";
+const WELLNESS_KEY = "student-wellness:wellness";
+const MEALS = ["Breakfast", "Lunch", "Dinner"];
+const DEFAULT_WELLNESS = { sleep: "", meals: [false, false, false] };
+
 
 function loadActivities() {
   try {
@@ -10,6 +14,15 @@ function loadActivities() {
     return saved ? JSON.parse(saved) : [];
   } catch {
     return [];
+  }
+}
+
+function loadWellness() {
+  try {
+    const saved = localStorage.getItem(WELLNESS_KEY);
+    return saved ? JSON.parse(saved) : DEFAULT_WELLNESS;
+  } catch {
+    return DEFAULT_WELLNESS;
   }
 }
 
@@ -39,6 +52,7 @@ function Schedule({ items = [], onRemove }) {
                 {item.name}
                 <button
                   type="button"
+
                   onClick={() => onRemove(item.id)}
                   aria-label={`Remove ${item.name}`}
                 >
@@ -75,10 +89,56 @@ function AddActivityCard({ onAdd }) {
         type="text"
         value={text}
         onChange={(e) => setText(e.target.value)}
-        placeholder="Type here and press Enter"
+        placeholder="Type Here"
         autoComplete="off"
       />
     </form>
+  );
+}
+
+function WellnessCard({ wellness, onChange }) {
+  function setSleep(value) {
+    onChange({ ...wellness, sleep: value });
+  }
+
+  function toggleMeal(index) {
+    const meals = wellness.meals.map((eaten, i) => (i === index ? !eaten : eaten));
+    onChange({ ...wellness, meals });
+  }
+
+  return (
+    <div className="action action--wellness">
+      <h3 className="action__label">Log your wellness</h3>
+
+      <label className="wellness__row" htmlFor="sleep-hours">
+        Hours slept:
+        <input
+          id="sleep-hours"
+          className="action__input wellness__sleep"
+          type="number"
+          min="0"
+          max="24"
+          step="0.5"
+          value={wellness.sleep}
+          onChange={(e) => setSleep(e.target.value)}
+          placeholder="0"
+        />
+      </label>
+
+      <fieldset className="wellness__meals">
+        <legend className="wellness__legend">Meals eaten:</legend>
+        {MEALS.map((meal, i) => (
+          <label key={meal} className="wellness__meal">
+            <input
+              type="checkbox"
+              checked={wellness.meals[i]}
+              onChange={() => toggleMeal(i)}
+            />
+            {meal}
+          </label>
+        ))}
+      </fieldset>
+    </div>
   );
 }
 
@@ -97,7 +157,6 @@ export default function HomePage() {
     try {
       localStorage.setItem(STORAGE_KEY, JSON.stringify(activities));
     } catch {
-      // storage full or blocked; the app still works
     }
   }, [activities]);
 
@@ -109,10 +168,22 @@ export default function HomePage() {
     setActivities((prev) => prev.filter((a) => a.id !== id));
   }
 
+  const [wellness, setWellness] = useState(loadWellness);
+
+  useEffect(() => {
+    try {
+      localStorage.setItem(WELLNESS_KEY, JSON.stringify(wellness));
+    } catch {
+      // storage blocked; the app still works
+    }
+  }, [wellness]);
+
+  const mealsEaten = wellness.meals.filter(Boolean).length;
+
   const stats = [
-    { id: "activities", Icon: CalendarDays, value: String(activities.length), label: "Activities" },
-    { id: "sleep", Icon: Moon, value: "8h", label: "Sleep logged" },
-    { id: "meals", Icon: Utensils, value: "2/3", label: "Meals logged" },
+  { id: "activities", Icon: CalendarDays, value: String(activities.length), label: "Activities" },
+  { id: "sleep", Icon: Moon, value: `${wellness.sleep || 0}h`, label: "Sleep logged" },
+  { id: "meals", Icon: Utensils, value: `${mealsEaten}/${MEALS.length}`, label: "Meals logged" },
   ];
 
   return (
@@ -128,7 +199,7 @@ export default function HomePage() {
           <Schedule items={activities} onRemove={removeActivity} />
           <div className="dashboard__actions">
             <AddActivityCard onAdd={addActivity} />
-            <ActionCard title="Log your wellness" onClick={() => {}} />
+            <WellnessCard wellness={wellness} onChange={setWellness} />
           </div>
         </div>
       </main>
