@@ -9,23 +9,6 @@ const STATS = [
   { id: "meals", Icon: Utensils, value: "2/3", label: "Meals logged" },
 ];
 
-function Navbar() {
-  return (
-    <header className="navbar">
-      <h1 className="navbar__brand">TritonHealth</h1>
-      <nav aria-label="Main">
-        <ul className="navbar__links">
-          {NAV_LINKS.map((link) => (
-            <li key={link}>
-              <a href={`#${link.toLowerCase()}`}>{link}</a>
-            </li>
-          ))}
-        </ul>
-      </nav>
-    </header>
-  );
-}
-
 function StatCard({ id, Icon, value, label }) {
   return (
     <div className={`stat stat--${id}`}>
@@ -68,7 +51,6 @@ function ActionCard({ title, onClick }) {
 export default function HomePage() {
   return (
     <div className="page">
-      <Navbar />
 
       <main className="dashboard">
         <aside className="dashboard__stats" aria-label="Today at a glance">
