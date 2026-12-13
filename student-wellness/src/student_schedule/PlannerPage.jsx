@@ -1,6 +1,5 @@
 import { useState } from "react";
 import { Check } from "lucide-react";
-import Navbar from "./Navbar";
 import "./PlannerPage.css";
 
 // Replace with real data (API, props, context) later
@@ -28,7 +27,6 @@ export default function PlannerPage({ events = EVENTS, onAddToSchedule }) {
 
   return (
     <div className="page">
-      <Navbar />
 
       <main className="planner">
         {/* ---------- Upcoming ---------- */}
