@@ -1,8 +1,5 @@
 from supabase import create_client
 
-SUPABASE_URL = "https://movtmnimvshutoblflmq.supabase.co"
-SUPABASE_KEY = "sb_publishable_pSDb8V7ThqwI18FaFmdH6A_Lk2yl4Jw"
-
 # Create two independent Supabase clients
 user1_client = create_client(SUPABASE_URL, SUPABASE_KEY)
 user2_client = create_client(SUPABASE_URL, SUPABASE_KEY)
