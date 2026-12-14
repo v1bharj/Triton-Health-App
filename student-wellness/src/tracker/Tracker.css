@@ -1,0 +1,377 @@
+@import url("https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;500;600;700&display=swap");
+
+:root {
+    font-family: "Fira Code", "SFMono-Regular", Consolas, monospace;
+    color: #040404;
+    background: #fff;
+    font-synthesis: none;
+    text-rendering: optimizeLegibility;
+    -webkit-font-smoothing: antialiased;
+    --navy: #1a475c;
+    --deep-blue: #10376e;
+    --pale-blue: #bdd5ed;
+    --cream: #fff5d1;
+    --lavender: #666e9c
+}
+
+* {
+    box-sizing: border-box
+}
+
+html {
+    min-width: 320px;
+    scroll-behavior: smooth
+}
+
+body {
+    margin: 0;
+    min-width: 320px;
+    min-height: 100vh;
+    background: #fff
+}
+
+button,
+input {
+    font: inherit
+}
+
+.app-shell {
+    width: min(100% - 48px, 1360px);
+    margin: 55px auto 0
+}
+
+.site-header {
+    min-height: 99px;
+    padding: 18px 60px;
+    border-radius: 30px;
+    background: var(--navy);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 28px
+}
+
+.brand {
+    color: #fad563;
+    font-size: clamp(25px, 3vw, 40px);
+    line-height: 1.2;
+    font-weight: 700;
+    text-decoration: none;
+    white-space: nowrap
+}
+
+.main-nav {
+    display: flex;
+    align-items: center;
+    gap: clamp(24px, 5vw, 64px)
+}
+
+.main-nav a {
+    color: var(--cream);
+    font-size: clamp(14px, 1.65vw, 24px);
+    font-weight: 500;
+    text-decoration: none;
+    white-space: nowrap;
+    transition: opacity 150ms
+}
+
+.main-nav a:hover {
+    opacity: .75
+}
+
+.main-nav a.active {
+    text-decoration: underline;
+    text-underline-offset: 7px
+}
+
+.mobile-menu {
+    display: none;
+    width: 42px;
+    height: 42px;
+    border: 0;
+    border-radius: 10px;
+    background: transparent;
+    padding: 9px
+}
+
+.mobile-menu span {
+    display: block;
+    height: 2px;
+    margin: 5px 0;
+    background: var(--cream)
+}
+
+.meal-tracker {
+    margin: 34px 45px 0;
+    min-height: 788px;
+    padding: 0 0 48px;
+    border-radius: 27px;
+    background: var(--pale-blue);
+    overflow: hidden
+}
+
+.section-heading {
+    min-height: 71px;
+    padding: 14px 33px;
+    border-radius: 15px;
+    color: var(--cream);
+    background: var(--navy);
+    display: flex;
+    align-items: center
+}
+
+.section-heading h1 {
+    margin: 0;
+    color: var(--cream);
+    font-size: 32px;
+    line-height: 1.35;
+    font-weight: 500
+}
+
+.preferences-form {
+    width: min(538px, calc(100% - 40px));
+    margin: 16px auto 0
+}
+
+.fields {
+    display: flex;
+    flex-direction: column;
+    gap: 16px
+}
+
+.preference-field {
+    min-height: 187px;
+    padding: 22px 24px 20px;
+    border-radius: 15px;
+    background: var(--lavender);
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: 20px
+}
+
+.field-title {
+    width: fit-content;
+    max-width: 100%;
+    margin: 0 auto;
+    padding: 9px 20px;
+    border-radius: 15px;
+    background: var(--deep-blue);
+    color: var(--pale-blue);
+    font-size: 24px;
+    line-height: 1.4;
+    font-weight: 500;
+    text-align: center
+}
+
+.preference-field input {
+    width: 100%;
+    min-height: 42px;
+    padding: 3px 12px 8px;
+    border: 0;
+    border-radius: 0;
+    outline: none;
+    background: transparent;
+    color: #040404;
+    font-size: 24px;
+    text-align: center
+}
+
+.preference-field input::placeholder {
+    color: #040404;
+    opacity: 1
+}
+
+.preference-field input:focus-visible {
+    outline: 2px solid var(--deep-blue);
+    outline-offset: 2px;
+    border-radius: 4px
+}
+
+.answer-underline {
+    display: block;
+    width: 100%;
+    height: 2px;
+    margin-top: -20px;
+    background: #020202
+}
+
+.form-actions {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    margin-top: 18px
+}
+
+.submit-button {
+    width: 400px;
+    min-height: 66px;
+    padding: 12px 24px;
+    border: 0;
+    border-radius: 12px;
+    background: var(--deep-blue);
+    color: var(--cream);
+    font-size: 24px;
+    font-weight: 500;
+    cursor: pointer;
+    transition: transform 150ms, filter 150ms
+}
+
+.submit-button:hover {
+    filter: brightness(1.12)
+}
+
+.submit-button:active {
+    transform: translateY(1px)
+}
+
+.submit-button:focus-visible {
+    outline: 3px solid #fad563;
+    outline-offset: 3px
+}
+
+.form-message {
+    min-height: 24px;
+    margin: 14px 0 0;
+    color: var(--navy);
+    font-size: 13px;
+    line-height: 1.5;
+    text-align: center
+}
+
+.restriction-group {
+  border: none;
+  padding: 0;
+  margin: 0;
+  min-width: 0;
+}
+
+.restriction-options {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem 1.2rem;
+  margin-top: 0.5rem;
+}
+
+.restriction-option {
+  display: flex;
+  align-items: center;
+  gap: 0.7rem;
+  cursor: pointer;
+}
+
+.site-footer {
+    display: flex;
+    justify-content: space-between;
+    padding: 20px 48px 28px;
+    color: #526b78;
+    font-size: 12px
+}
+
+@media(max-width:850px) {
+    .app-shell {
+        width: min(100% - 28px, 700px);
+        margin-top: 18px
+    }
+
+    .site-header {
+        min-height: 78px;
+        padding: 14px 22px;
+        border-radius: 22px
+    }
+
+    .main-nav {
+        gap: 18px
+    }
+
+    .main-nav a {
+        font-size: 13px
+    }
+
+    .meal-tracker {
+        margin: 22px 0 0;
+        min-height: auto;
+        padding-bottom: 30px
+    }
+
+    .section-heading h1 {
+        font-size: 25px
+    }
+
+    .preferences-form {
+        margin-top: 22px
+    }
+
+    .preference-field {
+        min-height: 155px
+    }
+
+    .field-title,
+    .preference-field input {
+        font-size: 20px
+    }
+}
+
+@media(max-width:560px) {
+    .site-header {
+        min-height: 72px
+    }
+
+    .brand {
+        font-size: 23px
+    }
+
+    .main-nav {
+        display: none
+    }
+
+    .mobile-menu {
+        display: block
+    }
+
+    .meal-tracker {
+        border-radius: 20px
+    }
+
+    .section-heading {
+        min-height: 62px;
+        padding: 12px 20px
+    }
+
+    .section-heading h1 {
+        font-size: 22px
+    }
+
+    .preferences-form {
+        width: calc(100% - 28px)
+    }
+
+    .fields {
+        gap: 13px
+    }
+
+    .preference-field {
+        min-height: 140px;
+        padding: 18px 16px;
+        gap: 14px
+    }
+
+    .field-title {
+        font-size: 17px;
+        padding: 8px 14px
+    }
+
+    .preference-field input {
+        font-size: 18px
+    }
+
+    .submit-button {
+        min-height: 58px;
+        min-width: 145px;
+        font-size: 20px
+    }
+
+    .site-footer {
+        padding: 16px 8px 22px
+    }
+}
