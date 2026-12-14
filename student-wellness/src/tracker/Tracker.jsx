@@ -1,6 +1,7 @@
 import { useState } from "react";
 import Papa from "papaparse";
 import csvText from "../foods.csv?raw";
+import "./Tracker.css";
 
 // Lowercase header names from YOUR csv
 const COLUMNS = {
@@ -185,9 +186,9 @@ export default function App() {
           <ul className="results">
             {results.map((food, i) => (
               <li key={`${food.name}-${i}`} className="result-card">
-                <h3>{food.name}</h3>
-                <p>{food.calories ?? "?"} cal · {food.protein ?? "?"}g protein</p>
+                <h3 className="result-tags">{food.name}</h3>
                 {food.location && <p>{food.location}</p>}
+                <p>{food.calories ?? "?"} cal · {food.protein ?? "?"}g protein</p>
                 {food.tags.length > 0 && <p>{food.tags.join(", ")}</p>}
               </li>
             ))}
