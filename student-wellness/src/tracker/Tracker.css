@@ -204,7 +204,7 @@ input {
 }
 
 .submit-button {
-    width: 400px;
+    min-width: 170px;
     min-height: 66px;
     padding: 12px 24px;
     border: 0;
@@ -258,6 +258,11 @@ input {
   align-items: center;
   gap: 0.7rem;
   cursor: pointer;
+}
+
+.result-tags {
+    color: var(--lavender);
+    font-weight: bold;
 }
 
 .site-footer {
